@@ -2,8 +2,7 @@ import os
 import json
 import httpx
 from typing import List, Dict
-from mistralai.client import MistralClient
-from mistralai.models.chat_completion import ChatMessage
+from mistralai import Mistral
 
 
 class AIService:
@@ -15,7 +14,7 @@ class AIService:
         """Initialize Mistral AI client"""
         api_key = os.getenv("MISTRAL_API_KEY")
         if api_key:
-            self.client = MistralClient(api_key=api_key)
+            self.client = Mistral(api_key=api_key)
             self.configured = True
         else:
             self.client = None
@@ -60,14 +59,15 @@ Ton rôle est de répondre aux questions en te basant sur les documents scientif
 **RÉPONSE:**"""
 
         try:
-            # Call Mistral AI
-            messages = [
-                ChatMessage(role="user", content=prompt)
-            ]
-            
-            response = self.client.chat(
+            # Call Mistral AI with new API
+            response = self.client.chat.complete(
                 model="mistral-small-latest",
-                messages=messages,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 temperature=0.3,  # Low temperature for factual responses
                 max_tokens=1000
             )
@@ -155,13 +155,14 @@ Ton rôle est de répondre aux questions en te basant sur les documents scientif
 **RÉPONDS UNIQUEMENT EN JSON:**"""
 
         try:
-            messages = [
-                ChatMessage(role="user", content=prompt)
-            ]
-            
-            response = self.client.chat(
+            response = self.client.chat.complete(
                 model="mistral-small-latest",
-                messages=messages,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 temperature=0.3,
                 max_tokens=200
             )
@@ -244,13 +245,14 @@ Ton rôle est de répondre aux questions en te basant sur les documents scientif
 **GÉNÈRE LE QUIZ AU FORMAT JSON:**"""
 
         try:
-            messages = [
-                ChatMessage(role="user", content=prompt)
-            ]
-            
-            response = self.client.chat(
+            response = self.client.chat.complete(
                 model="mistral-small-latest",
-                messages=messages,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 temperature=0.5,
                 max_tokens=2000
             )
@@ -334,13 +336,14 @@ Ton rôle est de répondre aux questions en te basant sur les documents scientif
 **RÉSUMÉ ULTRA-CONCIS:**"""
 
         try:
-            messages = [
-                ChatMessage(role="user", content=prompt)
-            ]
-            
-            response = self.client.chat(
+            response = self.client.chat.complete(
                 model="mistral-small-latest",
-                messages=messages,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 temperature=0.2,  # Very low for concise, factual summaries
                 max_tokens=150  # Force brevity
             )
