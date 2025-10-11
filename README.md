@@ -1,102 +1,41 @@
-# 🌟 BioStar - NASA Space Apps Challenge 2025# 🌟 Bio Star - NASA Space Apps Challenge 2025
+<div align="center">
 
+# 🌟 BioStar
 
+**Intelligent Platform for Space Biology Research**
 
-Intelligent web interface for exploring NASA scientific documents on space biology, using RAG (Retrieval Augmented Generation) and generative AI.Interface web intelligente pour l'exploration de documents scientifiques NASA sur la biologie spatiale, utilisant RAG (Retrieval Augmented Generation) et IA générative.
+[![NASA Space Apps Challenge 2025](https://img.shields.io/badge/NASA-Space%20Apps%20Challenge%202025-blue.svg)](https://www.spaceappschallenge.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](package.json)
 
+*Developed by Team BioStar for NASA Space Apps Challenge 2025*
 
+[Demo](https://biostarapp.vercel.app)
+</div>
 
-**Developed by Team BioStar** for the NASA Space Apps Challenge 2025.## 🏗️ Architecture du Projet
+---
 
+## 📖 About
 
+BioStar is an intelligent web platform that leverages AI and RAG (Retrieval Augmented Generation) to make NASA's space biology research accessible and interactive. Built for researchers, students, and space enthusiasts.
 
-## 🏗️ Project ArchitectureCe projet est divisé en **deux applications indépendantes** :
+### ✨ Key Features
 
+� **Smart Search** - AI-powered semantic search across 60+ scientific documents  
+💬 **Interactive Q&A** - Get instant answers from NASA research papers  
+🧠 **Auto-Generated Quizzes** - Test your knowledge with AI-created questions  
+📊 **Concept Discovery** - Explore key topics in space biology  
+� **Multilingual** - Support for English and French
 
+---
 
-This project is divided into **two independent applications**:```
-
-bio-star-web-interface/
-
-```├── frontend/          # Application Next.js (Interface utilisateur)
-
-BioStar/├── backend/           # API FastAPI (RAG + IA)
-
-├── frontend/          # Next.js Application (User Interface)├── deployment/        # Configuration Docker, Nginx, Caddy
-
-├── backend/           # FastAPI API (RAG + AI)│   ├── nginx/        # Configuration Nginx
-
-├── deployment/        # Docker, Nginx, Caddy configuration│   ├── caddy/        # Configuration Caddy
-
-│   ├── nginx/        # Nginx configuration│   ├── deploy.sh     # Script de déploiement
-
-│   ├── caddy/        # Caddy configuration│   └── README.md     # Guide de déploiement détaillé
-
-│   ├── deploy.sh     # Deployment script└── README.md          # Ce fichier
-
-│   └── README.md     # Detailed deployment guide```
-
-├── docker-compose.yml # Docker orchestration
-
-└── README.md          # This file## 🚀 Démarrage Rapide
+## 🏗️ Architecture
 
 ```
-
-### Option 1: Déploiement Docker (Recommandé pour Production)
-
-## 🚀 Quick Start
-
-**📖 Guide complet:** Voir [deployment/README.md](deployment/README.md) et [QUICK_START_SSH.md](QUICK_START_SSH.md)
-
-### Option 1: Docker Deployment (Recommended for Production)
-
-```bash
-
-**📖 Complete guide:** See [deployment/README.md](deployment/README.md) and [QUICK_START_SSH.md](QUICK_START_SSH.md)# 1. Cloner le projet
-
-git clone --
-
-```bashcd --
-
-# 1. Clone the project
-
-git clone <repository-url># 2. Configurer l'environnement
-
-cd BioStarcp .env.example .env
-
-nano .env  # Ajouter MISTRAL_API_KEY et autres variables
-
-# 2. Configure environment
-
-cp .env.example .env```
-
-nano .env  # Add MISTRAL_API_KEY and other variables
-
-```✅ **Frontend disponible sur:** http://localhost:3000
-
-
-
-✅ **Frontend available at:** http://localhost:3000## 🎯 Fonctionnalités
-
-
-
-## 🎯 Features### ✨ Recherche Intelligente (RAG)
-
-- **60+ documents scientifiques** indexés avec FAISS
-
-### ✨ Intelligent Search (RAG)- **Recherche sémantique** ultra-rapide
-
-- **60+ scientific documents** indexed with FAISS- **Réponses générées par IA** (Mistral AI)
-
-- **Ultra-fast semantic search**- **Extraction automatique de concepts clés**
-
-- **AI-generated responses** (Mistral AI)
-
-- **Automatic key concept extraction**### 🧠 Quiz Interactifs
-
-- **Génération automatique** de questions à choix multiples
-
-### 🧠 Interactive Quizzes- **Basé sur le contenu** des documents scientifiques
+BioStar/
+├── frontend/          # Next.js web application
+├── backend/           # FastAPI REST API
+└── deployment/        # Production deployment configs
 
 - **Automatic generation** of multiple-choice questions- **Explications détaillées** pour chaque réponse
 
@@ -156,265 +95,126 @@ Vérifie l'état du service backend.
 
 ### `GET /api/health`
 
-Check backend service status.### `POST /api/query`
+Check backend service status.### `POST /api/query````
 
-Traite une question avec RAG.
+**Tech Stack:** Next.js • FastAPI • Mistral AI • FAISS • TailwindCSS
 
-### `POST /api/query`
+---
 
-Process a question with RAG.**Requête:**
+## 🚀 Quick Start
 
-```json
+### Prerequisites
 
-**Request:**{
+- Node.js 18+ and pnpm
+- Python 3.10+
+- Mistral API key ([Get one free](https://console.mistral.ai/))
 
-```json  "question": "Quels sont les effets du COVID-19?",
-
-{  "max_results": 3
-
-  "question": "What are the effects of microgravity?",}
-
-  "max_results": 3```
-
-}
-
-```**Réponse:**
-
-```json
-
-**Response:**{
-
-```json  "answer": "Basé sur les documents scientifiques...",
-
-{  "concepts": [...],
-
-  "answer": "Based on scientific documents...",  "sources": [...]
-
-  "concepts": [...],}
-
-  "sources": [...]```
-
-}
-
-```### `POST /api/quiz/generate`
-
-Génère un quiz basé sur un contexte.
-
-### `POST /api/quiz/generate`
-
-Generate a quiz based on context.## 🛠️ Développement
-
-
-
-## 🛠️ Development### Structure Frontend
-
-```
-
-### Frontend Structurefrontend/
-
-```├── app/
-
-frontend/│   ├── page.tsx          # Page principale
-
-├── app/│   ├── layout.tsx        # Layout global
-
-│   ├── page.tsx          # Main page│   └── globals.css       # Styles globaux
-
-│   ├── layout.tsx        # Global layout├── components/           # Composants React
-
-│   └── globals.css       # Global styles│   ├── question-input.tsx
-
-├── components/           # React components│   ├── results-display.tsx
-
-│   ├── question-input.tsx│   ├── quiz-module.tsx
-
-│   ├── results-display.tsx│   └── ...
-
-│   ├── quiz-module.tsx└── lib/
-
-│   └── ...    └── utils.ts          # Utilitaires
-
-└── lib/```
-
-    └── utils.ts          # Utilities
-
-```### Structure Backend
-
-```
-
-### Backend Structurebackend/
-
-```├── main.py               # Point d'entrée FastAPI
-
-backend/├── services/
-
-├── main.py               # FastAPI entry point│   ├── rag_service.py   # RAG avec FAISS
-
-├── services/│   └── ai_service.py    # Mistral AI
-
-│   ├── rag_service.py   # RAG with FAISS├── requirements.txt      # Dépendances
-
-│   └── ai_service.py    # Mistral AI└── .env                 # Configuration
-
-├── requirements.txt      # Dependencies```
-
-└── .env                 # Configuration
-
-```## 🧪 Tests
-
-
-
-## 🧪 Testing### Tester le Backend
-
-```powershell
-
-### Test Backend# Health check
-
-```powershellcurl http://localhost:8000/api/health
-
-# Health check
-
-curl http://localhost:8000/api/health# Test query
-
-curl -X POST http://localhost:8000/api/query `
-
-# Test query  -H "Content-Type: application/json" `
-
-curl -X POST http://localhost:8000/api/query `  -d '{"question": "What is COVID-19?"}'
-
-  -H "Content-Type: application/json" ````
-
-  -d '{"question": "What is microgravity?"}'
-
-```### Tester le Frontend
-
-1. Ouvrir http://localhost:3000
-
-### Test Frontend2. Poser une question
-
-1. Open http://localhost:30003. Vérifier la console (F12) pour les appels API
-
-2. Ask a question
-
-3. Check console (F12) for API calls## 📝 Configuration
-
-
-
-## 📝 Configuration### Backend `.env`
-
-```env
-
-### Backend `.env`MISTRAL_API_KEY=your_key_here
-
-```envPORT=8000
-
-MISTRAL_API_KEY=your_key_hereHOST=0.0.0.0
-
-PORT=8000ALLOWED_ORIGINS=http://localhost:3000
-
-HOST=0.0.0.0```
-
-ALLOWED_ORIGINS=http://localhost:3000
-
-```### Frontend `.env.local`
-
-```env
-
-### Frontend `.env.local`NEXT_PUBLIC_API_URL=http://localhost:8000
-
-```env```
-
-NEXT_PUBLIC_API_URL=http://localhost:8000
-
-```## 🚢 Déploiement
-
-
-
-## 🚢 Deployment### Frontend → Vercel
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/TitanSage02/BioStar-NASA-Space-Apps-Challenge-2025.git
+cd BioStar
 
-### Frontend → Vercelcd frontend
+# Install frontend dependencies
+cd frontend
+pnpm install
 
-```bashvercel deploy
+# Install backend dependencies
+cd ../backend
+pip install -r requirements.txt
 
-cd frontend```
+# Configure environment variables
+cp .env.example .env
+# Edit .env and add your MISTRAL_API_KEY
+```
 
-vercel deploy
-
-```### Backend → Railway/Render
+### Running Locally
 
 ```bash
+# Terminal 1 - Backend
+cd backend
+uvicorn main:app --reload --port 8000
 
-### Backend → Railway/Rendercd backend
+# Terminal 2 - Frontend
+cd frontend
+pnpm dev
+```
 
-```bash# Suivre les instructions de Railway ou Render
+🎉 **Open** [http://localhost:3000](http://localhost:3000) in your browser
 
-cd backend```
+---
 
-# Follow Railway or Render instructions
+## 🛠️ Technology Stack
 
-```## 🤝 Contribution
+### Frontend
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** TailwindCSS
+- **UI Components:** Radix UI, Lucide Icons
+- **Type Safety:** TypeScript
 
+### Backend
+- **Framework:** FastAPI
+- **AI/ML:** Mistral AI API, FAISS
+- **Embeddings:** Mistral Embed (1024D)
+- **Fallback:** TF-IDF (scikit-learn)
 
+### Deployment
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Storage:** Pre-computed embeddings
 
-## 🤝 ContributionCe projet a été développé pour le **NASA Space Apps Challenge 2025**.
+---
 
+## 🎯 Use Cases
 
+- 🔬 **Researchers** - Quickly find relevant NASA publications
+- 🎓 **Students** - Learn space biology interactively
+- 👨‍🚀 **Educators** - Create educational content with AI-generated quizzes
+- 📊 **Data Scientists** - Explore semantic search applications
 
-This project was developed by **Team BioStar** for the **NASA Space Apps Challenge 2025**.### Équipe
+---
 
-- Développement Frontend & Backend
+## 🤝 Contributing
 
-### Team- Design UI/UX minimaliste
+We welcome contributions! Here's how:
 
-- Frontend & Backend Development- Intégration RAG & IA
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-- Minimalist UI/UX Design
+---
 
-- RAG & AI Integration## 📄 Licence
+## 📄 License
 
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+---
 
-## 📄 LicenseMIT License - Voir le fichier LICENSE pour plus de détails.
+## 🙏 Acknowledgments
 
+- **NASA** for providing open-access scientific publications
+- **Mistral AI** for powerful embedding and language models
+- **Space Apps Challenge 2025** for the opportunity to innovate
 
+---
 
-MIT License - See LICENSE file for more details.## 🆘 Support
+## 📞 Contact & Support
 
+- **Team:** TitanSage02
+- **Project Link:** [GitHub Repository](https://github.com/TitanSage02/BioStar-NASA-Space-Apps-Challenge-2025)
+- **Demo:** [biostarapp.vercel.app](https://biostarapp.vercel.app)
 
+For issues and questions, please [open an issue](https://github.com/TitanSage02/BioStar-NASA-Space-Apps-Challenge-2025/issues).
 
-## 🆘 SupportPour toute question ou problème :
+---
 
-1. Consultez la documentation dans `frontend/README.md` et `backend/README.md`
+<div align="center">
 
-For any questions or issues:2. Vérifiez que les deux serveurs sont lancés
+**Built with ❤️ for space exploration and scientific discovery** 🚀
 
-1. Check documentation in `frontend/README.md` and `backend/README.md`3. Consultez les logs dans les terminaux
+*NASA Space Apps Challenge 2025*
 
-2. Verify both servers are running
-
-3. Check logs in terminals## 🎓 Ressources
-
-
-
-## 🎓 Resources- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-
-- [Next.js Documentation](https://nextjs.org/docs)
-
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)- [Mistral AI](https://mistral.ai/)
-
-- [Next.js Documentation](https://nextjs.org/docs)- [FAISS](https://github.com/facebookresearch/faiss)
-
-- [Mistral AI](https://mistral.ai/)- [Sentence Transformers](https://www.sbert.net/)
-
-- [FAISS](https://github.com/facebookresearch/faiss)
-
-- [Sentence Transformers](https://www.sbert.net/)---
-
-
-
----**Fait avec ❤️ pour l'exploration spatiale et la science** 🚀🛰️
-
-
-**Made with ❤️ by Team BioStar for space exploration and science** 🚀🛰️
+</div>
