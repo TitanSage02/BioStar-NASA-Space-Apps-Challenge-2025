@@ -1,0 +1,79 @@
+# ========================================
+# Python
+# ========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+env/
+ENV/
+
+# ========================================
+# Environment & Secrets
+# ========================================
+.env
+.env.local
+.env.*.local
+
+# ========================================
+# Docker
+# ========================================
+# Keep docker files but ignore local data
+**/volumes/
+
+# ========================================
+# SSL Certificates (never commit!)
+# ========================================
+deployment/nginx/ssl/*.pem
+deployment/nginx/ssl/*.key
+deployment/nginx/ssl/*.crt
+!deployment/nginx/ssl/.gitkeep
+
+# ========================================
+# Caddy Data
+# ========================================
+deployment/caddy/data/
+deployment/caddy/config/
+
+# ========================================
+# Logs
+# ========================================
+*.log
+logs/
+deployment/nginx/logs/
+
+# ========================================
+# Backups
+# ========================================
+backups/
+*.bak
+*.backup
+*.tar.gz
+
+# ========================================
+# IDE & Editors
+# ========================================
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# ========================================
+# OS
+# ========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================================
+# Temporary files
+# ========================================
+*.tmp
+*.temp

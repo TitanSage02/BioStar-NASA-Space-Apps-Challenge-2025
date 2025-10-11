@@ -1,0 +1,26 @@
+# ========================================
+# REQUIREMENTS FOR DIGITAL OCEAN
+# Optimized for Bio Star Backend
+# ========================================
+
+# FastAPI & Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-dotenv==1.0.0
+
+# RAG & Search (lightweight)
+faiss-cpu==1.9.0.post1
+numpy<2.0.0
+
+# ONNX Runtime for embeddings (lightweight alternative to PyTorch)
+optimum[onnxruntime]==1.16.0
+transformers==4.36.0
+
+# AI Service (Mistral)
+mistralai
+httpx
+pydantic
+pydantic-settings
+
+# Utils
+requests
