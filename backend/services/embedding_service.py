@@ -1,86 +1,76 @@
 """
-Service d'embeddings optimisé pour Heroku avec ONNX Runtime
-Utilise le modèle ONNX (87MB) au lieu de PyTorch (3GB)
+Service d'embeddings utilisant l'API Mistral
+Ultra-léger - pas de modèle local, juste des appels API
 """
 
 import numpy as np
-from optimum.onnxruntime import ORTModelForFeatureExtraction
-from transformers import AutoTokenizer
-import torch
 from typing import Union, List
+import os
+from mistralai import Mistral
 
 
 class EmbeddingService:
     """
-    Service d'embeddings utilisant ONNX Runtime
-    Beaucoup plus léger que sentence-transformers standard (87MB vs 3GB)
+    Service d'embeddings utilisant Mistral AI API
+    Beaucoup plus léger qu'un modèle local (pas de PyTorch/ONNX)
     """
     
-    def __init__(self, model_path: str = "onnx-model"):
+    def __init__(self):
         """
-        Initialize embedding service with ONNX model
+        Initialize embedding service with Mistral API
+        """
+        print("🔧 Initializing Mistral Embedding Service")
         
-        Args:
-            model_path: Path to ONNX model directory
-        """
-        print(f"🔧 Loading ONNX embedding model from {model_path}")
+        # Récupérer la clé API
+        api_key = os.getenv("MISTRAL_API_KEY")
+        if not api_key:
+            raise ValueError("❌ MISTRAL_API_KEY not found in environment variables")
         
-        # Charger le modèle ONNX
-        self.model = ORTModelForFeatureExtraction.from_pretrained(model_path)
-        self.tokenizer = AutoTokenizer.from_pretrained(model_path)
+        # Initialiser le client Mistral
+        self.client = Mistral(api_key=api_key)
+        self.model = "mistral-embed"  # Modèle d'embeddings de Mistral
         
-        print("✅ ONNX model loaded successfully")
-    
-    def mean_pooling(self, model_output, attention_mask):
-        """
-        Mean pooling - Take attention mask into account for correct averaging
-        """
-        token_embeddings = model_output.last_hidden_state
-        input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
-        return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)
+        print("✅ Mistral Embedding Service ready")
     
     def encode(self, text: Union[str, List[str]], show_progress: bool = False) -> np.ndarray:
         """
-        Encode text(s) into embedding vector(s)
+        Encode text(s) into embedding vector(s) using Mistral API
         
         Args:
             text: Single text or list of texts to encode
-            show_progress: Show progress bar (for batch encoding)
+            show_progress: Show progress bar (ignored for API calls)
             
         Returns:
             Embedding vector(s) as numpy array
-            - Single text: shape (384,)
-            - Multiple texts: shape (n, 384)
+            - Single text: shape (1024,) - Mistral embeddings dimension
+            - Multiple texts: shape (n, 1024)
         """
         # Convertir en liste si texte unique
         is_single = isinstance(text, str)
         if is_single:
             text = [text]
         
-        # Tokenizer
-        encoded_input = self.tokenizer(
-            text,
-            padding=True,
-            truncation=True,
-            max_length=512,
-            return_tensors='pt'
-        )
-        
-        # Encoder avec ONNX model
-        with torch.no_grad():
-            model_output = self.model(**encoded_input)
-        
-        # Mean pooling
-        embeddings = self.mean_pooling(model_output, encoded_input['attention_mask'])
-        
-        # Normaliser (pour similarité cosinus)
-        embeddings = torch.nn.functional.normalize(embeddings, p=2, dim=1)
-        
-        # Convertir en numpy
-        embeddings_np = embeddings.cpu().numpy()
-        
-        # Retourner single array si input était single text
-        if is_single:
-            return embeddings_np[0]
-        
-        return embeddings_np
+        try:
+            # Appeler l'API Mistral pour obtenir les embeddings
+            response = self.client.embeddings.create(
+                model=self.model,
+                inputs=text
+            )
+            
+            # Extraire les embeddings
+            embeddings = [np.array(item.embedding) for item in response.data]
+            embeddings_array = np.array(embeddings)
+            
+            # Normaliser les embeddings (pour similarité cosinus)
+            norms = np.linalg.norm(embeddings_array, axis=1, keepdims=True)
+            embeddings_array = embeddings_array / norms
+            
+            # Retourner single array si input était single text
+            if is_single:
+                return embeddings_array[0]
+            
+            return embeddings_array
+            
+        except Exception as e:
+            print(f"❌ Error encoding text with Mistral: {e}")
+            raise

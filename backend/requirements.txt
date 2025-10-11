@@ -1,6 +1,6 @@
 # ========================================
-# REQUIREMENTS FOR DIGITAL OCEAN
-# Optimized for Bio Star Backend
+# REQUIREMENTS FOR RENDER/HEROKU
+# Ultra-lightweight version with Mistral API
 # ========================================
 
 # FastAPI & Server
@@ -12,15 +12,11 @@ python-dotenv==1.0.0
 faiss-cpu==1.9.0.post1
 numpy<2.0.0
 
-# ONNX Runtime for embeddings (lightweight alternative to PyTorch)
-optimum[onnxruntime]==1.16.0
-transformers==4.36.0
-
-# AI Service (Mistral)
-mistralai
-httpx
-pydantic
-pydantic-settings
+# Mistral AI (for embeddings + chat)
+mistralai==1.0.0
 
 # Utils
-requests
+httpx==0.27.0
+pydantic==2.6.0
+pydantic-settings==2.1.0
+requests==2.31.0

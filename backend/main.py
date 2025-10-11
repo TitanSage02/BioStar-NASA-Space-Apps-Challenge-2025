@@ -34,7 +34,7 @@ app.add_middleware(
 # Initialize services
 print("🚀 Initializing services...")
 rag_service = RAGService()
-embedding_service = EmbeddingService(model_path="onnx-model")
+embedding_service = EmbeddingService()  # Plus besoin de model_path
 ai_service = AIService()
 
 
@@ -198,6 +198,7 @@ async def startup_event():
     # Pour Heroku: les fichiers sont dans backend/
     summaries_path = os.path.join(backend_dir, "summaries.json")
     embeddings_path = os.path.join(backend_dir, "embeddings.npy")
+    faiss_index_path = os.path.join(backend_dir, "faiss_index.bin")
     
     # Fallback pour structure locale (data/ à la racine)
     if not os.path.exists(summaries_path):
@@ -207,10 +208,12 @@ async def startup_event():
         print(f"📚 Loading from:")
         print(f"   - Summaries: {summaries_path}")
         print(f"   - Embeddings: {embeddings_path}")
+        print(f"   - FAISS index: {faiss_index_path}")
         
         rag_service.load_and_index(
             summaries_path=summaries_path,
-            embeddings_path=embeddings_path
+            embeddings_path=embeddings_path,
+            faiss_index_path=faiss_index_path
         )
         
         print(f"✅ RAG initialized with {rag_service.get_doc_count()} documents")

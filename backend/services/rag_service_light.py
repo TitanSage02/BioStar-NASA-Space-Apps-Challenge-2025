@@ -22,13 +22,15 @@ class RAGService:
         self.documents = []
         self.embeddings = None
         
-    def load_and_index(self, summaries_path: str, embeddings_path: str = "embeddings.npy"):
+    def load_and_index(self, summaries_path: str, embeddings_path: str = "embeddings.npy", 
+                      faiss_index_path: str = "faiss_index.bin"):
         """
-        Load summaries.json and pre-computed embeddings, then create FAISS index
+        Load summaries.json and pre-computed embeddings/FAISS index
         
         Args:
             summaries_path: Path to summaries.json file
             embeddings_path: Path to pre-computed embeddings (.npy file)
+            faiss_index_path: Path to pre-built FAISS index (.bin file)
         """
         # Load documents
         print(f"📄 Loading documents from {summaries_path}")
@@ -41,7 +43,7 @@ class RAGService:
         if not os.path.exists(embeddings_path):
             raise FileNotFoundError(
                 f"Embeddings file not found: {embeddings_path}\n"
-                f"Run 'python generate_embeddings.py' locally first."
+                f"Run 'python utils/generate_embeddings.py' locally first."
             )
         
         print(f"🔮 Loading pre-computed embeddings from {embeddings_path}")
@@ -55,12 +57,17 @@ class RAGService:
                 f"Mismatch: {len(self.embeddings)} embeddings vs {len(self.documents)} documents"
             )
         
-        # Create FAISS index
-        dimension = self.embeddings.shape[1]
-        self.index = faiss.IndexFlatL2(dimension)  # L2 distance for similarity
-        self.index.add(self.embeddings.astype('float32'))
-        
-        print(f"✅ FAISS index created with {self.index.ntotal} vectors (dim={dimension})")
+        # Load or create FAISS index
+        if os.path.exists(faiss_index_path):
+            print(f"🔍 Loading pre-built FAISS index from {faiss_index_path}")
+            self.index = faiss.read_index(faiss_index_path)
+            print(f"✅ FAISS index loaded with {self.index.ntotal} vectors")
+        else:
+            print(f"⚠️  FAISS index not found, creating new one...")
+            dimension = self.embeddings.shape[1]
+            self.index = faiss.IndexFlatL2(dimension)  # L2 distance for similarity
+            self.index.add(self.embeddings.astype('float32'))
+            print(f"✅ FAISS index created with {self.index.ntotal} vectors (dim={dimension})")
     
     def retrieve_by_embedding(self, query_embedding: np.ndarray, k: int = 3) -> List[Dict]:
         """

@@ -1,0 +1,17 @@
+# Render Configuration for BioStar Backend
+
+# Build Command
+pip install -r requirements.txt
+
+# Start Command
+uvicorn main:app --host 0.0.0.0 --port $PORT
+
+# Environment Variables (set in Render Dashboard)
+# MISTRAL_API_KEY=your_mistral_api_key
+# ALLOWED_ORIGINS=https://your-frontend.vercel.app
+
+# Health Check Path
+/health
+
+# Auto-Deploy
+# Enable auto-deploy from main branch

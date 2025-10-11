@@ -1,53 +1,47 @@
-# Bio Star Backend - FastAPI with RAG
+# 🚀 BioStar Backend - FastAPI with Mistral AI
 
-Backend API pour Bio Star utilisant FastAPI et Retrieval Augmented Generation (RAG).
+Backend API ultra-léger pour BioStar utilisant FastAPI, Mistral AI et RAG (Retrieval Augmented Generation).
 
-## Installation
+## ✨ Caractéristiques
+
+- ✅ **Ultra-léger** : ~50MB (déployable sur Render gratuitement)
+- ✅ **Embeddings Mistral AI** : 1024D de haute qualité
+- ✅ **Économique** : ~$0.20/mois d'utilisation API
+- ✅ **Zéro maintenance** : Pas de modèle local à gérer
+- ✅ **Production-ready** : FastAPI + CORS + gestion d'erreurs
+
+## ⚡ Installation Rapide
 
 ```bash
 cd backend
+
+# Installer les dépendances (ultra-légères!)
 pip install -r requirements.txt
-```
 
-## Configuration
-
-1. Copiez `.env.example` vers `.env`:
-```bash
+# Configurer l'environnement
 cp .env.example .env
+# Éditer .env et ajouter votre MISTRAL_API_KEY
+
+# Générer les embeddings (première fois uniquement)
+python utils/generate_embeddings.py
+
+# Lancer le serveur
+uvicorn main:app --reload --port 8000
 ```
 
-2. Ajoutez votre clé API Mistral dans `.env`:
-```
-MISTRAL_API_KEY=votre_cle_api_mistral
-```
+## 🔑 Configuration
 
-Obtenez une clé API gratuite sur: https://console.mistral.ai/
+### 1. Clé API Mistral
 
-## Démarrage
+Créez un fichier `.env` :
 
 ```bash
-# Depuis le dossier backend
-python main.py
+MISTRAL_API_KEY=votre_cle_mistral_ici
+ALLOWED_ORIGINS=http://localhost:3000
 ```
 
-L'API sera disponible sur: `http://localhost:8000`
-
-Documentation interactive: `http://localhost:8000/docs`
-
-## Endpoints
-
-### `GET /api/health`
-Vérifie l'état du service.
-
-**Réponse:**
-```json
-{
-  "status": "healthy",
-  "service": "Bio Star API",
-  "rag_loaded": true,
-  "ai_configured": true
-}
-```
+> 🔑 Obtenez votre clé gratuite sur : https://console.mistral.ai/
+> (Crédit de $5 offert au signup)
 
 ### `POST /api/query`
 Traite une question avec RAG sur `summaries.json`.
