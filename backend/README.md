@@ -6,9 +6,32 @@ Backend API ultra-léger pour BioStar utilisant FastAPI, Mistral AI et RAG (Retr
 
 - ✅ **Ultra-léger** : ~50MB (déployable sur Render gratuitement)
 - ✅ **Embeddings Mistral AI** : 1024D de haute qualité
+- ✅ **Résilient** : Fallback TF-IDF automatique si quota dépassé
+- ✅ **Rate Limiting** : Protection intelligente (10 req/min)
 - ✅ **Économique** : ~$0.20/mois d'utilisation API
 - ✅ **Zéro maintenance** : Pas de modèle local à gérer
 - ✅ **Production-ready** : FastAPI + CORS + gestion d'erreurs
+
+## 🛡️ Système de Résilience
+
+### Fallback Automatique
+Le backend utilise un système de fallback intelligent en 3 niveaux :
+
+1. **Primaire** : Mistral API (1024D, haute qualité)
+2. **Fallback** : TF-IDF (sklearn, si quota dépassé)
+3. **Cooldown** : Réessaie Mistral après 5 minutes
+
+### Rate Limiting
+- Maximum : **10 requêtes/minute**
+- Fallback automatique si limite atteinte
+- Pas d'erreur pour l'utilisateur final
+
+### Gestion d'erreurs 429 (Quota Exceeded)
+```
+⚠️  Mistral API quota exceeded → TF-IDF fallback
+✅ Service continues with reduced accuracy
+🔄 Automatic retry after cooldown period
+```
 
 ## ⚡ Installation Rapide
 
@@ -42,6 +65,8 @@ ALLOWED_ORIGINS=http://localhost:3000
 
 > 🔑 Obtenez votre clé gratuite sur : https://console.mistral.ai/
 > (Crédit de $5 offert au signup)
+> 
+> **Note** : En cas de dépassement de quota, le fallback TF-IDF prend le relais automatiquement
 
 ### `POST /api/query`
 Traite une question avec RAG sur `summaries.json`.

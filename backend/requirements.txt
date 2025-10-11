@@ -11,6 +11,7 @@ python-dotenv==1.0.0
 # RAG & Search (lightweight)
 faiss-cpu==1.9.0.post1
 numpy<2.0.0
+scikit-learn==1.5.2
 
 # Mistral AI (for embeddings + chat)
 mistralai==1.0.0

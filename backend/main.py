@@ -216,6 +216,18 @@ async def startup_event():
             faiss_index_path=faiss_index_path
         )
         
+        # Initialize TF-IDF fallback with document summaries
+        print("🔧 Initializing TF-IDF fallback for resilience...")
+        try:
+            import json
+            with open(summaries_path, 'r', encoding='utf-8') as f:
+                summaries = json.load(f)
+            fallback_docs = [doc.get('summary', '') for doc in summaries]
+            embedding_service._init_tfidf_fallback(fallback_docs)
+            print("✅ TF-IDF fallback ready")
+        except Exception as e:
+            print(f"⚠️  TF-IDF fallback initialization warning: {e}")
+        
         print(f"✅ RAG initialized with {rag_service.get_doc_count()} documents")
         print("=" * 60)
     else:
